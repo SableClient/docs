@@ -65,7 +65,6 @@ Yes, in two ways:
 
 ### How do I report a bug? {#report-bug}
 
-Type `/bugreport` in any room's composer, or
 [open an issue](https://git.sable.moe/SableClient/sable-next/issues). Report
 security issues through the
 [security policy](https://git.sable.moe/SableClient/sable-next/src/branch/main/.github/SECURITY.md)
