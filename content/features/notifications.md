@@ -3,7 +3,7 @@ title = "Notifications"
 weight = 2
 +++
 
-Sable includes several improvements to notifications over the Cinny base it was forked from.
+Sable includes several notification features.
 
 # Privacy-First Push Notifications
 

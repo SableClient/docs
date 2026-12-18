@@ -3,7 +3,7 @@ title = "UI Improvements"
 weight = 7
 +++
 
-Sable includes a number of quality-of-life improvements over its Cinny base.
+Sable includes a number of quality-of-life features.
 
 # Search
 
