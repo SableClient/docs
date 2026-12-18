@@ -9,6 +9,23 @@
     </header>
     {% endif %}
 
+    {% if section.extra.question_index and section.toc %}
+    <nav class="question-index" aria-label="All questions">
+        {% for group in section.toc %}
+        <div>
+            <a class="question-index-heading" href="#{{ group.id }}">{{ group.title }}</a>
+            {% if group.children %}
+            <ul>
+                {% for question in group.children %}
+                <li><a href="#{{ question.id }}">{{ question.title }}</a></li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </nav>
+    {% endif %}
+
     {{ section.content | safe }}
 
     {% if not hide_page_list %}

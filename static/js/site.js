@@ -133,7 +133,9 @@ const initDocsOutline = () => {
 	const setActive = (index) => {
 		if (index === active) return;
 		active = index;
-		outline.style.setProperty('--outline-index', String(index));
+		const current = entries[index].link;
+		outline.style.setProperty('--outline-y', `${current.offsetTop}px`);
+		outline.style.setProperty('--outline-h', `${current.offsetHeight}px`);
 		outline.classList.add('tracking');
 		entries.forEach(({ link }, position) => {
 			if (position === index) link.setAttribute('aria-current', 'location');
@@ -202,6 +204,38 @@ const initDocsOutline = () => {
 	window.addEventListener('load', schedule, { once: true });
 	document.fonts.ready.then(schedule);
 	readHash();
+};
+
+const initHeadingAnchors = () => {
+	const anchors = document.querySelectorAll('.heading-anchor');
+	if (!anchors.length) return;
+
+	const status = document.createElement('p');
+	status.className = 'sr-only';
+	status.setAttribute('role', 'status');
+	document.body.append(status);
+
+	anchors.forEach((anchor) => {
+		let timer = 0;
+		anchor.addEventListener('click', async (event) => {
+			if (event.shiftKey || event.metaKey || event.ctrlKey || event.altKey || event.button !== 0) return;
+			event.preventDefault();
+			const url = new URL(anchor.hash, location.href).href;
+			if (location.hash !== anchor.hash) location.hash = anchor.hash;
+			try {
+				await navigator.clipboard.writeText(url);
+			} catch {
+				return;
+			}
+			anchor.dataset.copied = '';
+			status.textContent = 'Link copied';
+			clearTimeout(timer);
+			timer = setTimeout(() => {
+				delete anchor.dataset.copied;
+				status.textContent = '';
+			}, 1600);
+		});
+	});
 };
 
 const initInstallBanner = () => {
@@ -438,6 +472,7 @@ if (document.readyState === 'loading') {
 			initTableScroll();
 			initDocsNav();
 			initDocsOutline();
+			initHeadingAnchors();
 			initInstallBanner();
 		},
 		{ once: true },
@@ -448,6 +483,7 @@ if (document.readyState === 'loading') {
 	initTableScroll();
 	initDocsNav();
 	initDocsOutline();
+	initHeadingAnchors();
 	initInstallBanner();
 }
 
