@@ -61,11 +61,28 @@ Yes, in two ways:
   server, so accounts keep syncing when the browser is closed. The server holds
   your encryption keys, so only use one you trust.
 
+## Features {#features}
+
+### Will you add rich presence?
+
+Currently features like rich presence are not planned.
+This is due to a multitude of reasons listed below:
+
+- Presence v2 isn't ready yet, see [ispresencefixedyet.com](https://ispresencefixedyet.com/) for more information.
+- Other msc's like msc4544 and msc4320 aren't quite up to snuff.
+- Many privacy concerns.
+
+## Miscelaneous {#miscelaneous}
+
+### Is sable related to Cinny?
+
+The original version of Sable available at [github.com/SableClient/Sable-Legacy](https://github.com/SableClient/Sable-Legacy) was a fork of Cinny, the client has now been rewritten and is no longer related to Cinny.
+
 ## Contributing {#contributing}
 
 ### How do I report a bug? {#report-bug}
 
-Type `/bugreport` in any room's composer, or
+Type `/issue` in the sable client room, or
 [open an issue](https://git.sable.moe/SableClient/sable-next/issues). Report
 security issues through the
 [security policy](https://git.sable.moe/SableClient/sable-next/src/branch/main/.github/SECURITY.md)
